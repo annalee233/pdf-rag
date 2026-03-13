@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+openai
+pymupdf
+chromadb
+pydantic
+python-dotenv
