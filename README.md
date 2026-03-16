@@ -1,6 +1,6 @@
-# 📄 PDF RAG Assistant
+# PDF RAG Assistant
 
-A Retrieval-Augmented Generation (RAG) application that extracts information from PDF documents and generates AI-powered responses with source citations. Built from scratch without high-level abstractions like LangChain, demonstrating a clear understanding of the underlying RAG mechanics.
+A Retrieval-Augmented Generation (RAG) application that extracts information from PDF documents and generates AI-powered responses with source citations. 
 
 **Live App:** https://annalee233.github.io/pdf-rag  
 **Backend API:** https://web-production-0a4ac.up.railway.app/docs
