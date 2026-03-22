@@ -222,6 +222,11 @@
                 placeholder="e.g. What is multi-head attention? How does DeepSeek handle reasoning?"
             ></textarea>
             <button id="submitBtn" onclick="submitQuery()">Ask Question</button>
+            <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #eee;">
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: 8px;">Upload a PDF to query:</p>
+                <input type="file" id="pdfInput" accept=".pdf" style="font-size: 0.9rem;">
+                <button onclick="uploadPDF()" style="margin-top: 8px; background: #059669;">Upload PDF</button>
+            </div>
         </div>
 
         <!-- Loading -->
@@ -344,6 +349,39 @@
         document.getElementById("questionInput").addEventListener("keydown", function(e) {
             if (e.key === "Enter" && e.ctrlKey) submitQuery();
         });
+        async function uploadPDF() {
+            const fileInput = document.getElementById("pdfInput");
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert("Please select a PDF file first");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            try {
+                setLoading(true);
+                const response = await fetch(`${API_URL}/upload`, {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Upload failed: ${response.status}`);
+                }
+
+                const data = await response.json();
+                alert(`✅ ${data.message} — ${data.pages} pages, ${data.chunks} chunks ingested`);
+
+            } catch (error) {
+                showError("Upload failed. Please try again.");
+                console.error(error);
+            } finally {
+                setLoading(false);
+            }
+        }
     </script>
 
 </body>

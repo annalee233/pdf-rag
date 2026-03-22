@@ -23,19 +23,15 @@ def store_chunks(embedded_chunks: list[dict]):
     """
     collection = get_collection()
 
-    # Check if collection already has data
-    existing = collection.count()
-    if existing > 0:
-        print(f"Collection already contains {existing} chunks, skipping ingestion.")
-        return
-
     ids = []
     embeddings = []
     documents = []
     metadatas = []
 
+    existing_count = collection.count()
+
     for i, chunk in enumerate(embedded_chunks):
-        ids.append(str(i))
+        ids.append(str(existing_count + i))
         embeddings.append(chunk["embedding"])
         documents.append(chunk["text"])
         metadatas.append({
